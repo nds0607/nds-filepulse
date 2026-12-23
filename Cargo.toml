@@ -1,0 +1,45 @@
+[package]
+name = "filepulse"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.76"
+description = "FilePulse 文件哨兵：定时检测文件夹或共享目录，按类型与修改时间自动归档复制"
+license = "MIT"
+
+[features]
+default = []
+# 仅用于自动化界面验证：启用后可用 FILEPULSE_UITEST_DIR 输出 egui 帧截图（不进入发布构建）。
+uitest = []
+
+[lib]
+name = "filepulse"
+path = "src/lib.rs"
+
+[[bin]]
+name = "filepulse"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "=0.29.1", default-features = false, features = ["glow", "default_fonts"] }
+rfd = { version = "=0.17.2", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+filetime = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
